@@ -1,0 +1,56 @@
+:root{
+  --bg-dark:#071425; --bg-light:#f7f8fb;
+  --card:#0b1220; --accent:#0a84ff; --muted:#9aa4b2; --glass: rgba(255,255,255,0.03);
+  --call:#00c853; --rec:#ff375f;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg-dark);color:#e6eef6;-webkit-font-smoothing:antialiased;overflow:hidden}
+canvas#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0.85}
+.app{position:relative;z-index:2;max-width:420px;margin:22px auto;padding:14px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));box-shadow:0 10px 30px rgba(2,6,23,0.7);min-height:84vh}
+.top{display:flex;justify-content:space-between;align-items:center;padding:6px 4px}
+.title{font-weight:700;font-size:20px}
+.icon-btn{background:transparent;border:none;color:inherit;font-size:18px;padding:6px;cursor:pointer}
+.screen{padding:8px}
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:12px}
+.tab{background:transparent;border:none;color:var(--muted);padding:8px 12px;border-radius:12px;cursor:pointer}
+.tab.active{background:rgba(255,255,255,0.03);color:#fff}
+.display{padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.04));border-radius:12px;margin-bottom:12px}
+.numberline{font-size:28px;text-align:center;min-height:40px;letter-spacing:2px}
+.muted{color:var(--muted);font-size:13px;text-align:center}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.key{background:var(--glass);border-radius:12px;padding:18px 0;text-align:center;user-select:none;cursor:pointer;box-shadow:inset 0 -4px 10px rgba(0,0,0,0.35);font-size:20px;color:inherit;transition:transform .06s}
+.sub{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+.controls{display:flex;gap:12px;justify-content:center;margin-top:12px}
+.btn{padding:12px 16px;border-radius:999px;cursor:pointer;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.08));color:#fff;font-weight:600}
+.call{background:linear-gradient(180deg,var(--call),#009624);box-shadow:0 6px 18px rgba(0,198,83,0.16)}
+.record{position:relative;padding-left:12px;padding-right:12px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--rec);margin-right:8px;display:inline-block;vertical-align:middle;opacity:0;transform:scale(.9);transition:opacity .18s, transform .18s}
+.recording .dot{opacity:1;transform:scale(1)}
+.download-area{margin-top:10px;text-align:center}
+.footer{text-align:center;margin-top:12px;font-size:12px;color:var(--muted)}
+
+/* list */
+.list{padding:6px;display:flex;flex-direction:column;gap:8px}
+.card{background:rgba(255,255,255,0.02);padding:12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center}
+.card .left{display:flex;gap:12px;align-items:center}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0a84ff,#00c853);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff}
+.name{font-weight:600}
+.small{font-size:12px;color:var(--muted)}
+
+/* settings */
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:linear-gradient(180deg,#071425,#0f1724);padding:18px;border-radius:12px;min-width:280px;color:#e6eef6}
+.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04)}
+
+/* light theme adjustments */
+.light body{background:var(--bg-light);color:#0b1220}
+.light .app{background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.03));box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+.light .tab{color:#333}
+.light .tab.active{background:#fff;color:#071425}
+.light .card{background:#fff;color:#071425}
+.light .modal-content{background:#fff;color:#071425}

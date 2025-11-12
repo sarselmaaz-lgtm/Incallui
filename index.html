@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<title>iCall — iPhone-style Dialer</title>
+<link rel="stylesheet" href="styles.css">
+<meta name="description" content="iCall — iPhone-style dialer UI with animated background.">
+</head>
+<body>
+<canvas id="bg"></canvas>
+
+<div class="app" id="app">
+  <header class="top">
+    <div class="title">iCall</div>
+    <button id="openSettings" class="icon-btn" aria-label="Settings">⚙️</button>
+  </header>
+
+  <main class="screen">
+    <nav class="tabs">
+      <button class="tab active" data-tab="dial">Dial</button>
+      <button class="tab" data-tab="recents">Recents</button>
+      <button class="tab" data-tab="contacts">Contacts</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </nav>
+
+    <section id="dial" class="tabpane active">
+      <div class="display">
+        <div id="number" class="numberline"></div>
+        <div id="status" class="muted small">Enter number</div>
+      </div>
+
+      <div id="keypad" class="pad"></div>
+
+      <div class="controls">
+        <button id="callBtn" class="btn call">Call</button>
+        <button id="recBtn" class="btn record"><span id="recDot" class="dot"></span><span id="recText">Record</span></button>
+      </div>
+
+      <div class="download-area">
+        <a id="downloadLink" style="display:none" download="recording.webm">Download Recording</a>
+      </div>
+    </section>
+
+    <section id="recents" class="tabpane">
+      <div class="list" id="recentsList"></div>
+    </section>
+
+    <section id="contacts" class="tabpane">
+      <div class="list" id="contactsList"></div>
+    </section>
+
+    <section id="settings" class="tabpane">
+      <h3>Settings</h3>
+      <div class="row"><label>Auto Call Recording</label><input id="autoRecord" type="checkbox"></div>
+      <div class="row"><label>Theme</label><select id="themeSelect"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+      <div class="row"><label>Dial pad tones</label><input id="toneToggle" type="checkbox"></div>
+      <div class="row"><label>Vibrate on tap</label><input id="vibToggle" type="checkbox"></div>
+      <div class="row"><label>About</label><div class="muted small">iCall — demo UI. Recording in web is mic-only.</div></div>
+    </section>
+
+  </main>
+
+  <footer class="footer muted">iCall — iPhone-style UI • Built for demo</footer>
+</div>
+
+<!-- modal for settings (overlay) -->
+<div id="settingsModal" class="modal" aria-hidden="true">
+  <div class="modal-content">
+    <h3>Quick Settings</h3>
+    <div class="row"><label>Auto Record</label><input type="checkbox" id="m_autoRecord"></div>
+    <div class="row"><label>Theme</label><select id="m_theme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+    <div class="modal-actions"><button id="m_save" class="btn">Save</button><button id="m_close" class="btn secondary">Close</button></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
